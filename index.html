@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio of Nadun Gayashan, Senior Systems Engineer specialising in enterprise networking and security.">
+<meta name="color-scheme" content="dark">
+<title>Nadun Gayashan — Senior Systems Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07100d; --surface:#0f211b; --surface2:#16261f; --surface3:#1a332a;
+  --ink:#eef7f3; --muted:#a9c2b8; --line:#234037; --accent:#2fbf9a; --accent2:#5fd3b3;
+  --accent-ink:#06231a; --amber:#e0a458; --red:#e07856;
+  --shadow:0 18px 45px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+p{margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+
+/* progress + nav */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,#2fbf9a,#5fd3b3)}
+header{position:sticky;top:0;z-index:20;background:rgba(7,16,13,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Archivo,sans-serif;font-weight:800}
+.mark{width:38px;height:38px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:15px}
+.brand small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+nav.links{display:flex;gap:4px;flex-wrap:wrap}
+nav.links a{text-decoration:none;color:var(--muted);font-weight:600;padding:10px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+nav.links a:hover,nav.links a.active{color:var(--ink);background:var(--surface2)}
+.menu-btn{display:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:9px 14px;font-weight:700;min-height:40px;cursor:pointer}
+
+/* hero */
+.hero{background:radial-gradient(620px 420px at 18% 28%,rgba(47,191,154,.20),transparent 62%),radial-gradient(520px 360px at 86% 72%,rgba(47,191,154,.13),transparent 62%),#0c1a16;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:72px 0 64px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:18px}
+.hero h1{font-size:clamp(42px,6.5vw,72px);font-weight:800}
+.hero h1 span{color:var(--accent2)}
+.typed-line{font-family:"IBM Plex Mono",monospace;color:var(--accent2);font-size:17px;margin-top:20px;min-height:1.6em}
+.typed-line::before{content:"> ";color:#2f6b58}
+.caret{display:inline-block;width:9px;height:1.05em;background:var(--accent2);margin-left:5px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{margin-top:22px;font-size:20px;line-height:1.55;color:var(--muted);max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:var(--accent2)}
+.btn-ghost{border-color:#33544a;color:var(--ink);background:transparent}
+.btn-ghost:hover{background:#14261f}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;color:var(--muted);font-size:15px}
+.hero-meta b{color:var(--ink);font-weight:600}
+
+/* interactive topology */
+.topo{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.topo svg{width:100%;height:auto;display:block}
+.topo figcaption{margin-top:14px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.topo .node-btn{cursor:pointer}
+.topo .node-btn circle{transition:filter .2s ease, stroke-width .2s ease}
+.topo .node-btn:hover circle,.topo .node-btn.active circle{filter:drop-shadow(0 0 8px #2fbf9a);stroke-width:3}
+.topo .node-btn:focus-visible{outline:3px solid var(--accent2);outline-offset:4px}
+.topo .links line{stroke-dasharray:5 7;animation:flow 1.5s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.topo .ring{transform-box:fill-box;transform-origin:center;animation:ring 3.2s ease-out infinite}
+.topo .ring2{animation-delay:1.6s}
+@keyframes ring{0%{transform:scale(.55);opacity:.85}100%{transform:scale(1.55);opacity:0}}
+.topo-detail{margin-top:16px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-height:86px}
+.topo-detail h3{font-size:18px;margin-bottom:6px}
+.topo-detail p{color:var(--muted);font-size:15px}
+.topo-hint{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.stat{padding:28px 22px;border-left:1px solid var(--line);cursor:pointer;background:transparent;border-top:0;border-right:0;border-bottom:0;text-align:left;color:var(--ink)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat:hover{background:var(--surface)}
+.stat strong{display:block;font-family:Archivo,sans-serif;font-size:38px;line-height:1;color:var(--accent)}
+.stat span{color:var(--muted);font-size:15px;display:block;margin-top:6px}
+.stat-note{font-size:13px;color:var(--muted);padding:12px 0 0}
+
+/* sections — all visible by default */
+section{padding:72px 0}
+.sec-head{display:grid;grid-template-columns:220px 1fr;gap:32px;margin-bottom:40px;align-items:start}
+.sec-head .kicker{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding-top:8px}
+.sec-head h2{font-size:clamp(30px,4vw,42px);font-weight:800}
+.sec-head p{color:var(--muted);margin-top:12px;max-width:42em;font-size:18px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.skill:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:var(--shadow)}
+.skill .num{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:13px}
+.skill h3{font-size:21px;margin:12px 0 8px}
+.skill p{color:var(--muted)}
+.bar{height:8px;background:var(--surface3);border-radius:99px;margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;width:var(--w,80%);background:linear-gradient(90deg,#2fbf9a,#5fd3b3);border-radius:99px;transition:width .8s ease}
+.bar-label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tag{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-weight:600;font-size:15px;cursor:pointer}
+.tag:hover,.tag[aria-pressed="true"]{border-color:var(--accent);background:var(--surface3)}
+.tag.hot{background:#14342a;border-color:transparent}
+
+/* certifications */
+.certs{background:var(--surface);border-block:1px solid var(--line)}
+.cert-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.cert-main{background:#0c1a16;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:34px}
+.cert-main .mono{color:var(--accent2);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.cert-main h3{font-size:32px;margin:14px 0 10px}
+.cert-main p{color:var(--muted)}
+.cert-list{display:grid;gap:16px}
+.cert-row{display:flex;align-items:center;gap:18px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px 22px;width:100%;text-align:left;color:var(--ink);cursor:pointer;transition:transform .3s ease,border-color .3s ease}
+.cert-row:hover{transform:translateY(-3px);border-color:var(--accent)}
+.cert-row strong{font-family:Archivo,sans-serif;font-size:28px;color:var(--accent);min-width:64px}
+.cert-row h3{font-size:18px}
+.cert-row p{color:var(--muted);font-size:15px}
+.cert-detail{margin-top:10px;font-size:15px;color:var(--muted)}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:2px}
+.pill-current{background:#14342a;color:#5fd3b3}
+.pill-past{background:#2a2118;color:var(--amber)}
+.cert-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark">NG</span><span>Nadun Gayashan<small>Senior Systems Engineer</small></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <nav class="links" id="navLinks" aria-label="Page sections">
+      <a href="#expertise">Expertise</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Enterprise Networking &amp; Security</p>
+        <h1>Nadun<br>Gayashan<span>.</span></h1>
+        <p class="typed-line" aria-label="Specialising in enterprise networking, wireless solutions and network security"><span id="typed" aria-hidden="true">Enterprise Networking</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="lede">Senior Systems Engineer with 11+ years in ICT and telecom, specialising in designing, deploying and securing scalable enterprise network infrastructure.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View key projects</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/nadun-gayashan-4b6251136" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+        </div>
+        <div class="hero-meta">
+          <span>Based in <b>Colombo, Sri Lanka</b></span>
+          <span>Currently at <b>ITX 360 (Pvt) Ltd</b></span>
+          <span><b>Juniper</b> Technical Legend / Champion</span>
+        </div>
+      </div>
+
+      <figure class="topo" aria-label="Interactive enterprise network topology — select a node to learn more">
+        <svg viewBox="0 0 440 320" role="img" aria-hidden="false">
+          <g class="links" stroke="#2f6b58" stroke-width="1.5">
+            <line x1="220" y1="160" x2="80" y2="60"/><line x1="220" y1="160" x2="360" y2="60"/>
+            <line x1="220" y1="160" x2="60" y2="240"/><line x1="220" y1="160" x2="380" y2="240"/>
+            <line x1="220" y1="160" x2="220" y2="42"/><line x1="80" y1="60" x2="220" y2="42"/>
+            <line x1="360" y1="60" x2="220" y2="42"/><line x1="60" y1="240" x2="220" y2="282"/>
+            <line x1="380" y1="240" x2="220" y2="282"/><line x1="220" y1="160" x2="220" y2="282"/>
+          </g>
+          <g>
+            <g class="node-btn" data-node="wireless" tabindex="0" role="button" aria-label="Wireless — show details"><circle cx="80" cy="60" r="16" fill="#0f211b" stroke="#5fd3b3" stroke-width="2"/></g>
+            <g class="node-btn" data-node="security" tabindex="0" role="button" aria-label="Security — show details"><circle cx="360" cy="60" r="16" fill="#0f211b" stroke="#5fd3b3" stroke-width="2"/></g>
+            <g class="node-btn" data-node="campus" tabindex="0" role="button" aria-label="Campus — show details"><circle cx="60" cy="240" r="16" fill="#0f211b" stroke="#5fd3b3" stroke-width="2"/></g>
+            <g class="node-btn" data-node="wan" tabindex="0" role="button" aria-label="WAN — show details"><circle cx="380" cy="240" r="16" fill="#0f211b" stroke="#5fd3b3" stroke-width="2"/></g>
+            <g class="node-btn" data-node="cloud" tabindex="0" role="button" aria-label="Cloud — show details"><circle cx="220" cy="42" r="13" fill="#0f211b" stroke="#5fd3b3" stroke-width="2"/></g>
+            <g class="node-btn" data-node="core" tabindex="0" role="button" aria-label="Core network — show details"><circle cx="220" cy="282" r="13" fill="#0f211b" stroke="#5fd3b3" stroke-width="2"/></g>
+          </g>
+          <circle class="core" cx="220" cy="160" r="34" fill="#2fbf9a"/>
+          <circle class="ring" cx="220" cy="160" r="48" fill="none" stroke="#2fbf9a" stroke-width="1.5"/>
+          <circle class="ring ring2" cx="220" cy="160" r="48" fill="none" stroke="#2fbf9a" stroke-width="1.5"/>
+          <g fill="#06231a" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="bold" text-anchor="middle">
+            <text x="220" y="157">CORE</text><text x="220" y="172">NETWORK</text>
+          </g>
+          <g>
+            <circle class="packet" r="4" fill="#8fe8cd" opacity="0"><animateMotion dur="2.6s" begin="-0.4s" repeatCount="indefinite" path="M220,160 L80,60"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="2.6s" begin="-0.4s" repeatCount="indefinite"/></circle>
+            <circle class="packet" r="4" fill="#8fe8cd" opacity="0"><animateMotion dur="3s" begin="-1.6s" repeatCount="indefinite" path="M220,160 L360,60"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3s" begin="-1.6s" repeatCount="indefinite"/></circle>
+            <circle class="packet" r="4" fill="#8fe8cd" opacity="0"><animateMotion dur="2.8s" begin="-2.1s" repeatCount="indefinite" path="M220,160 L60,240"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="2.8s" begin="-2.1s" repeatCount="indefinite"/></circle>
+            <circle class="packet" r="4" fill="#8fe8cd" opacity="0"><animateMotion dur="3.2s" begin="-0.9s" repeatCount="indefinite" path="M220,160 L380,240"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="3.2s" begin="-0.9s" repeatCount="indefinite"/></circle>
+          </g>
+          <g fill="#a9c2b8" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">
+            <text x="80" y="96">WIRELESS</text><text x="360" y="96">SECURITY</text>
+            <text x="60" y="276">CAMPUS</text><text x="380" y="276">WAN</text>
+            <text x="220" y="20">CLOUD</text>
+          </g>
+        </svg>
+        <figcaption>DESIGN · DEPLOY · SECURE · SUPPORT</figcaption>
+        <div class="topo-detail" id="topoDetail" aria-live="polite">
+          <h3>Core Network</h3>
+          <p>Click any node in the diagram — Wireless, Security, Campus, WAN or Cloud — to see what Nadun does in that area. The core is where it all connects: design, deployment, security and support.</p>
+        </div>
+        <p class="topo-hint">Tip: tap a node above. All nodes work with keyboard too — Tab to a node and press Enter.</p>
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats" role="group" aria-label="Key numbers — click a stat for more detail">
+      <button class="stat" data-stat="11+ years in ICT and telecom, from Assistant Network Engineer in 2016 to Senior Systems Engineer today."><strong data-count="11" data-suffix="+">11+</strong><span>Years in ICT &amp; telecom</span></button>
+      <button class="stat" data-stat="9 Juniper certifications across JNCIP, JNCIS and JNCIA levels, plus Juniper Technical Legend / Champion recognition."><strong data-count="9">9</strong><span>Juniper certifications (JNCIP / JNCIS / JNCIA)</span></button>
+      <button class="stat" data-stat="5 flagship projects below: MAS Holdings, Shangri-La, Sri Lanka Ports Authority, One Galle Face and Jackson County Hospital District, USA."><strong data-count="5">5</strong><span>Flagship enterprise projects</span></button>
+      <button class="stat" data-stat="Work delivered in Sri Lanka and the USA — including the Jackson County Hospital project delivered part-time on US hours."><strong data-count="2">2</strong><span>Countries — Sri Lanka &amp; USA</span></button>
+    </div>
+    <p class="stat-note" id="statNote" aria-live="polite">Click a number above for a quick note about it.</p>
+  </div>
+
+<style>
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.filter{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer;min-height:42px}
+.filter[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.filter-count{font-size:14px;color:var(--muted);margin:8px 0 20px}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:30px;display:flex;flex-direction:column;gap:10px;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.project:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:var(--shadow)}
+.project[hidden]{display:none}
+.project .cat{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.project h3{font-size:25px}
+.project p{color:var(--muted)}
+.project .tech{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.project .tech span{font-size:13px;font-weight:700;background:var(--surface2);border-radius:6px;padding:4px 10px}
+.project.featured{grid-column:span 2;background:#0c1a16;border-color:var(--line)}
+.project.featured p{color:var(--muted)}
+.project-details{margin-top:10px;border-top:1px solid var(--line);padding-top:14px}
+.project-details summary{cursor:pointer;font-weight:700;color:var(--accent2);list-style:none}
+.project-details summary::-webkit-details-marker{display:none}
+.project-details summary::before{content:"＋ ";font-weight:700}
+.project-details[open ] summary::before{content:"－ "}
+.project-details ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
+.project-details li{margin-bottom:6px}
+/* experience */
+.timeline{border-top:1px solid var(--line)}
+.role{border-bottom:1px solid var(--line)}
+.role-head{display:grid;grid-template-columns:220px 1fr auto;gap:24px;padding:24px 8px;cursor:pointer;background:none;border:0;width:100%;text-align:left;color:var(--ink);align-items:start}
+.role-head:hover{background:var(--surface)}
+.role-head .when{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--muted);padding-top:4px}
+.role-head h3{font-size:22px;text-align:left}
+.role-head .org{color:var(--accent);font-weight:700;margin-top:2px;text-align:left}
+.role-head .chev{font-size:22px;color:var(--accent2);transition:transform .3s ease}
+.role.open .role-head .chev{transform:rotate(180deg)}
+.role-body{padding:0 8px 24px 244px;color:var(--muted);max-width:62em}
+.role-body[hidden]{display:none}
+.role-body ul{margin:8px 0 0;padding-left:20px}
+.role-body li{margin-bottom:6px}
+.badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#14342a;color:#5fd3b3;border-radius:6px;padding:3px 9px;margin-left:10px;vertical-align:2px}
+.badge-overlap{background:#2a2118;color:var(--amber)}
+.timeline-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+/* contact */
+.contact{background:#0c1a16}
+.contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.contact h2{font-size:clamp(32px,4.5vw,48px);font-weight:800}
+.contact p{color:var(--muted);margin-top:16px;font-size:18px;max-width:32em}
+.contact-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:30px}
+.contact-card dl{margin:0;display:grid;gap:18px}
+.contact-card dt{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2)}
+.contact-card dd{margin:2px 0 0;font-weight:600}
+.contact-card a{color:var(--accent2);text-decoration:none;word-break:break-all}
+.contact-card a:hover{text-decoration:underline}
+footer{padding:28px 0;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media (max-width:860px){
+  .hero-grid,.cert-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-grid{padding:52px 0 48px;gap:36px}
+  .skills{grid-template-columns:1fr}
+  .projects{grid-template-columns:1fr}
+  .project.featured{grid-column:span 1}
+  .sec-head{grid-template-columns:1fr;gap:10px}
+  .role-head{grid-template-columns:1fr;gap:6px}
+  .role-body{padding:0 8px 24px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{padding:22px 16px}
+  .stat:nth-child(odd){border-left:0;padding-left:0}
+  section{padding:52px 0}
+  nav.links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 20px 16px}
+  nav.links.open{display:flex}
+  .menu-btn{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .caret{display:none}
+}
+</style>
+
+  <section id="expertise">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">01 — Expertise</p>
+        <div>
+          <h2>Networks that stay up, and stay secure.</h2>
+          <p>From campus wireless to segregated hotel and hospital networks, my work covers the full lifecycle: solution design, deployment, security hardening and ongoing support. Tap a skill below to see how strong it is — the bars are my own honest self-rating.</p>
+        </div>
+      </div>
+      <div class="skills">
+        <article class="skill">
+          <p class="num">/ 01</p>
+          <h3>Enterprise Network Design</h3>
+          <p>Designing scalable wired and wireless infrastructure for campuses, hotels, hospitals and large commercial sites.</p>
+          <div class="bar" role="img" aria-label="Enterprise network design: 95 out of 100"><i style="--w:95%"></i></div>
+          <div class="bar-label"><span>Design &amp; HLD / LLD</span><span>95%</span></div>
+        </article>
+        <article class="skill">
+          <p class="num">/ 02</p>
+          <h3>Wireless Solutions</h3>
+          <p>Enterprise WLAN deployment and optimisation with Juniper and Ruckus platforms, from site design through to go-live.</p>
+          <div class="bar" role="img" aria-label="Wireless solutions: 95 out of 100"><i style="--w:95%"></i></div>
+          <div class="bar-label"><span>Juniper Mist · Ruckus</span><span>95%</span></div>
+        </article>
+        <article class="skill">
+          <p class="num">/ 03</p>
+          <h3>Network Security</h3>
+          <p>Network segregation and security architecture, including Palo Alto Networks solutions, to protect critical environments.</p>
+          <div class="bar" role="img" aria-label="Network security: 90 out of 100"><i style="--w:90%"></i></div>
+          <div class="bar-label"><span>Firewalls · Segregation</span><span>90%</span></div>
+        </article>
+        <article class="skill">
+          <p class="num">/ 04</p>
+          <h3>Pre-Sales &amp; Solution Design</h3>
+          <p>Solution sizing, BOMs and scalable proposals — turning customer needs into buildable, costed designs.</p>
+          <div class="bar" role="img" aria-label="Pre-sales and solution design: 90 out of 100"><i style="--w:90%"></i></div>
+          <div class="bar-label"><span>Pre-sales · BOM</span><span>90%</span></div>
+        </article>
+        <article class="skill">
+          <p class="num">/ 05</p>
+          <h3>Monitoring &amp; Troubleshooting</h3>
+          <p>Keeping networks healthy with SolarWinds NPM and Cisco Prime, and fixing L1–L3 issues fast when they break.</p>
+          <div class="bar" role="img" aria-label="Monitoring and troubleshooting: 92 out of 100"><i style="--w:92%"></i></div>
+          <div class="bar-label"><span>SolarWinds · Cisco Prime</span><span>92%</span></div>
+        </article>
+        <article class="skill">
+          <p class="num">/ 06</p>
+          <h3>Arista &amp; Switching</h3>
+          <p>Managing Arista switches and Arista networking equipment in the current role, alongside Juniper EX and Cisco switching.</p>
+          <div class="bar" role="img" aria-label="Arista and switching: 85 out of 100"><i style="--w:85%"></i></div>
+          <div class="bar-label"><span>Arista EOS · Juniper EX</span><span>85%</span></div>
+        </article>
+      </div>
+      <div class="tags" aria-label="Platforms and technologies — tap a tag to highlight matching projects">
+        <button class="tag hot" data-tag="Juniper">Juniper Networks</button>
+        <button class="tag hot" data-tag="Palo Alto">Palo Alto Networks</button>
+        <button class="tag" data-tag="Ruckus">Ruckus Wireless</button>
+        <button class="tag" data-tag="Arista">Arista</button>
+        <button class="tag" data-tag="Cisco">Cisco / Meraki</button>
+        <button class="tag" data-tag="Wireless">Enterprise WLAN</button>
+        <button class="tag" data-tag="Security">Network Segregation</button>
+        <button class="tag" data-tag="Pre-Sales">Pre-Sales Engineering</button>
+      </div>
+      <p class="stat-note" id="tagNote" aria-live="polite">Tap a technology above — it will jump to the matching projects below.</p>
+    </div>
+  </section>
+
+  <section class="certs" id="certifications">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">02 — Certifications</p>
+        <div>
+          <h2>Certified, and recognised by Juniper.</h2>
+          <p>Deep Juniper specialisation across professional, specialist and associate levels, backed by Palo Alto Networks security credentials. Tap any certification for its dates and status. No credential ID numbers are shown here.</p>
+        </div>
+      </div>
+      <div class="cert-filters filters" role="group" aria-label="Filter certifications">
+        <button class="filter" data-cert-filter="all" aria-pressed="true">All</button>
+        <button class="filter" data-cert-filter="current" aria-pressed="false">Current</button>
+        <button class="filter" data-cert-filter="past" aria-pressed="false">Previously held</button>
+        <button class="filter" data-cert-filter="juniper" aria-pressed="false">Juniper</button>
+      </div>
+      <div class="cert-grid">
+        <article class="cert-main">
+          <p class="mono">Recognition</p>
+          <h3>Juniper Technical Legend / Champion</h3>
+          <p>Recognised within the Juniper community for technical expertise and contribution — a distinction held by a small group of engineers worldwide.</p>
+          <p style="margin-top:16px">Current certifications: <strong style="color:var(--ink)">3× JNCIP</strong> and <strong style="color:var(--ink)">2× Ruckus</strong>, all verified on LinkedIn with a “Show credential” link.</p>
+        </article>
+        <div class="cert-list" id="certList">
+          <button class="cert-row" data-cert="current juniper" data-detail="JNCIP-ENT — Juniper Networks Certified Professional, Enterprise Routing and Switching. Current: issued August 2026, expires August 2029."><strong>3×</strong><div><h3>JNCIP <span class="pill pill-current">Current</span></h3><p>Professional — ENT, SEC &amp; SP · to 2029</p></div></button>
+          <button class="cert-row" data-cert="current" data-detail="RUCKUS SmartZone Administrator and RUCKUS One Implementer — CommScope. Current: issued November 2024, expires November 2027."><strong>2×</strong><div><h3>Ruckus <span class="pill pill-current">Current</span></h3><p>SmartZone Administrator · One Implementer · to 2027</p></div></button>
+          <button class="cert-row" data-cert="past juniper" data-detail="JNCIS — Juniper Networks Certified Specialist (ENT, SEC, SP). Previously held: issued 2023, expired 2026."><strong>3×</strong><div><h3>JNCIS <span class="pill pill-past">Previously held</span></h3><p>Juniper Networks Certified Specialist</p></div></button>
+          <button class="cert-row" data-cert="past juniper" data-detail="JNCIA — Juniper Networks Certified Associate (Junos, SEC, Mist AI). Previously held: issued 2023, expired 2026."><strong>3×</strong><div><h3>JNCIA <span class="pill pill-past">Previously held</span></h3><p>Juniper Networks Certified Associate</p></div></button>
+          <button class="cert-row" data-cert="past" data-detail="Check Point Certified Security Administrator CCSA R81. Previously held: issued July 2023, expired July 2025. Also Check Point Sales Certification (CPSC), same period."><strong>CCSA</strong><div><h3>Check Point CCSA R81 <span class="pill pill-past">Previously held</span></h3><p>Certified Security Administrator</p></div></button>
+          <button class="cert-row" data-cert="past" data-detail="Aruba Certified Mobility Associate (ACMA), Extreme wireless design and sales certifications, Fortinet NSE 1, Palo Alto PSE Associate, and Sophos Certified Engineer — all previously held."><strong>5+</strong><div><h3>Aruba · Extreme · Fortinet · Palo Alto · Sophos <span class="pill pill-past">Previously held</span></h3><p>ACMA · Extreme Wireless · NSE 1 · PSE Associate · Sophos</p></div></button>
+        </div>
+      </div>
+      <p class="cert-detail" id="certDetail" aria-live="polite">Tap a certification above to see its dates and status.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">03 — Projects</p>
+        <div>
+          <h2>Key projects</h2>
+          <p>Selected enterprise deployments across manufacturing, hospitality, ports, mixed-use developments and healthcare. Use the filters, and open any card for more detail.</p>
+        </div>
+      </div>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter" data-filter="all" aria-pressed="true">All projects</button>
+        <button class="filter" data-filter="wireless" aria-pressed="false">Wireless</button>
+        <button class="filter" data-filter="security" aria-pressed="false">Security &amp; segregation</button>
+        <button class="filter" data-filter="enterprise" aria-pressed="false">Enterprise</button>
+      </div>
+      <p class="filter-count" id="filterCount" aria-live="polite">Showing 5 of 5 projects.</p>
+      <div class="projects" id="projectGrid">
+        <article class="project featured" data-cat="wireless enterprise">
+          <p class="cat">Manufacturing · Sri Lanka</p>
+          <h3>MAS Holdings — Ruckus Wireless, 60+ Sites</h3>
+          <p>Ruckus wireless solution for one of Sri Lanka's largest apparel manufacturers, supporting connectivity across 60+ sites in a demanding production environment.</p>
+          <div class="tech"><span>Ruckus</span><span>Enterprise WLAN</span><span>60+ Sites</span></div>
+          <details class="project-details"><summary>More about this project</summary><ul><li>Enterprise WLAN across 60+ manufacturing sites.</li><li>Designed for high-density production-floor connectivity.</li><li>Delivered with Ruckus SmartZone and CloudPath.</li></ul></details>
+        </article>
+        <article class="project" data-cat="security enterprise">
+          <p class="cat">Hospitality · Colombo &amp; Hambantota</p>
+          <h3>Shangri-La — PCI Network Segregation</h3>
+          <p>Network segregation for two Shangri-La properties, separating guest, operational and corporate traffic to protect hotel systems and guest experience.</p>
+          <div class="tech"><span>Network Segregation</span><span>Security</span><span>PCI</span></div>
+          <details class="project-details"><summary>More about this project</summary><ul><li>Segregated guest, operational and corporate networks.</li><li>PCI-focused separation for payment and hotel systems.</li><li>Delivered across Colombo and Hambantota properties.</li></ul></details>
+        </article>
+        <article class="project" data-cat="wireless enterprise">
+          <p class="cat">Healthcare · USA</p>
+          <h3>Jackson County Hospital District</h3>
+          <p>Juniper wireless deployment for a US hospital district, delivered part-time on US hours alongside my role in Sri Lanka — bringing reliable, secure connectivity to a critical healthcare environment.</p>
+          <div class="tech"><span>Juniper</span><span>Enterprise WLAN</span><span>Healthcare</span></div>
+          <details class="project-details"><summary>More about this project</summary><ul><li>Juniper EX and wireless deployment for a hospital district.</li><li>Delivered remotely, part-time on US hours, Sep–Oct 2024.</li><li>Worked through AtLink Communications, alongside the Netsys role.</li></ul></details>
+        </article>
+        <article class="project" data-cat="enterprise security">
+          <p class="cat">Ports &amp; Logistics</p>
+          <h3>Sri Lanka Ports Authority</h3>
+          <p>Enterprise network work for the national ports authority, supporting infrastructure where uptime and security are operationally critical.</p>
+          <div class="tech"><span>Enterprise Network</span><span>Security</span></div>
+          <details class="project-details"><summary>More about this project</summary><ul><li>Enterprise network infrastructure for a national authority.</li><li>Uptime and security were operationally critical.</li></ul></details>
+        </article>
+        <article class="project" data-cat="enterprise wireless">
+          <p class="cat">Mixed-Use Development · Colombo</p>
+          <h3>One Galle Face</h3>
+          <p>Network infrastructure for Colombo's landmark mixed-use development, serving a complex multi-tenant environment.</p>
+          <div class="tech"><span>Enterprise Network</span><span>Campus</span></div>
+          <details class="project-details"><summary>More about this project</summary><ul><li>Multi-tenant network infrastructure in a landmark development.</li><li>Covered retail, office and residential connectivity needs.</li></ul></details>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">04 — Experience</p>
+        <div>
+          <h2>Career path</h2>
+          <p>Over a decade progressing from trainee to Senior Systems Engineer. Tap any role to expand it. The AtLink role overlaps the Netsys Senior role — it was part-time work on US hours, and the overlap is kept exactly as on LinkedIn.</p>
+        </div>
+      </div>
+      <div class="timeline-filters filters" role="group" aria-label="Filter experience">
+        <button class="filter" data-exp-filter="all" aria-pressed="true">All roles</button>
+        <button class="filter" data-exp-filter="current" aria-pressed="false">Current</button>
+        <button class="filter" data-exp-filter="netsys" aria-pressed="false">Netsys</button>
+        <button class="filter" data-exp-filter="other" aria-pressed="false">Other employers</button>
+      </div>
+      <div class="timeline" id="timeline">
+        <article class="role" data-exp="current other">
+          <button class="role-head" aria-expanded="false"><span class="when">Jun 2025 — Present</span><span><h3>Senior Systems Engineer<span class="badge">Current</span></h3><span class="org">ITX 360 (Pvt) Ltd · Colombo, On-site</span></span><span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="role-body" hidden><p>Designing, deploying and securing enterprise network infrastructure.</p><ul><li>Managing Arista switches and Arista networking equipment.</li><li>Juniper, Cisco and Ruckus enterprise networking and security.</li><li>Solution design (HLD / LLD), deployment and support.</li></ul></div>
+        </article>
+        <article class="role" data-exp="netsys">
+          <button class="role-head" aria-expanded="false"><span class="when">Sep 2024 — Jun 2025</span><span><h3>Senior Network Engineer</h3><span class="org">Netsys Solutions · Battaramulla, On-site</span></span><span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="role-body" hidden><p>Senior engineering and pre-sales work on enterprise networking and security solutions.</p><ul><li>Solution sizing, BOM and scalable pre-sales designs.</li><li>During Sep–Oct 2024, also delivered the Jackson County Hospital District project part-time on US hours.</li></ul></div>
+        </article>
+        <article class="role" data-exp="other">
+          <button class="role-head" aria-expanded="false"><span class="when">Sep 2024 — Oct 2024</span><span><h3>Network Engineer, Freelance<span class="badge badge-overlap">Overlap — part-time US hours</span></h3><span class="org">AtLink Communications Inc. · Remote</span></span><span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="role-body" hidden><p>Freelance Juniper wireless project for Jackson County Hospital District, USA.</p><ul><li>Juniper EX, wireless, troubleshooting and documentation.</li><li>Part-time on US hours, alongside the Netsys Senior Network Engineer role — overlap kept as on LinkedIn.</li></ul></div>
+        </article>
+        <article class="role" data-exp="netsys">
+          <button class="role-head" aria-expanded="false"><span class="when">Oct 2023 — Sep 2024</span><span><h3>Network Engineer</h3><span class="org">Netsys Solutions · Battaramulla, On-site</span></span><span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="role-body" hidden><p>Enterprise network deployment and support across wired, wireless and security platforms.</p></div>
+        </article>
+        <article class="role" data-exp="other">
+          <button class="role-head" aria-expanded="false"><span class="when">Jan 2023 — Oct 2023</span><span><h3>System Engineer</h3><span class="org">South Asian Technologies (Pvt) Ltd · Colombo, On-site</span></span><span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="role-body" hidden><p>Systems engineering for enterprise customers, covering network design, implementation and support.</p></div>
+        </article>
+        <article class="role" data-exp="netsys">
+          <button class="role-head" aria-expanded="false"><span class="when">Jun 2017 — Jan 2023</span><span><h3>Network Engineer</h3><span class="org">Netsys Solutions · Battaramulla, On-site</span></span><span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="role-body" hidden><p>Enterprise network engineering across wired, wireless and security — the long core stretch of the career, including the MAS Holdings and Shangri-La projects.</p></div>
+        </article>
+        <article class="role" data-exp="netsys">
+          <button class="role-head" aria-expanded="false"><span class="when">Jul 2016 — Jun 2017</span><span><h3>Assistant Network Engineer</h3><span class="org">Netsys Solutions · Battaramulla, On-site</span></span><span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="role-body" hidden><p>Staging and queue triage, monitoring, wireless heat-mapping and topology documentation.</p></div>
+        </article>
+        <article class="role" data-exp="netsys">
+          <button class="role-head" aria-expanded="false"><span class="when">Sep 2015 — Aug 2016</span><span><h3>Technical Trainee</h3><span class="org">Netsys Solutions · Battaramulla, On-site</span></span><span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="role-body" hidden><p>Technical training — the start of 11+ years in ICT and telecom.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow">05 — Contact</p>
+        <h2>Let's build a network that just works.</h2>
+        <p>Open to conversations about enterprise networking, wireless and security — and new opportunities in senior network engineering roles.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/nadun-gayashan-4b6251136" target="_blank" rel="noopener">Message me on LinkedIn ↗</a>
+          <button class="btn btn-ghost" id="copyBtn" type="button">Copy LinkedIn link</button>
+        </div>
+        <p class="stat-note" id="copyNote" aria-live="polite"></p>
+      </div>
+      <div class="contact-card">
+        <dl>
+          <div><dt>Name</dt><dd>Nadun Gayashan</dd></div>
+          <div><dt>Role</dt><dd>Senior Systems Engineer, ITX 360 (Pvt) Ltd</dd></div>
+          <div><dt>Location</dt><dd>Colombo, Sri Lanka</dd></div>
+          <div><dt>Languages</dt><dd>Sinhala (native) · English (intermediate)</dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/nadun-gayashan-4b6251136" target="_blank" rel="noopener">linkedin.com/in/nadun-gayashan-4b6251136</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Nadun Gayashan</span>
+    <span class="mono">ENTERPRISE NETWORKING · WIRELESS · SECURITY</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* menu */
+var menuBtn = document.getElementById('menuBtn');
+var navLinks = document.getElementById('navLinks');
+menuBtn.addEventListener('click', function () {
+  var open = navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+navLinks.addEventListener('click', function (e) {
+  if (e.target.tagName === 'A') { navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+});
+
+/* scroll progress + active nav — visual only, content is already visible */
+var progressBar = document.getElementById('progress');
+function updateProgress() {
+  var max = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+  var sections = ['expertise','certifications','projects','experience','contact'];
+  var current = '';
+  sections.forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top < 120) current = id;
+  });
+  document.querySelectorAll('nav.links a').forEach(function (a) {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}
+window.addEventListener('scroll', updateProgress, { passive: true });
+window.addEventListener('resize', updateProgress);
+updateProgress();
+
+/* typewriter — text is already in the HTML, JS only cycles it */
+var typedEl = document.getElementById('typed');
+var specialties = ['Enterprise Networking', 'Wireless Solutions', 'Network Security', 'Juniper Technical Legend'];
+if (!reducedMotion) {
+  var wordIdx = 0, charIdx = typedEl.textContent.length, deleting = true;
+  (function typeTick() {
+    var word = specialties[wordIdx];
+    charIdx += deleting ? -1 : 1;
+    typedEl.textContent = word.slice(0, Math.max(charIdx, 0));
+    var delay = deleting ? 38 : 78;
+    if (!deleting && charIdx === word.length) { delay = 1700; deleting = true; }
+    else if (deleting && charIdx === 0) { deleting = false; wordIdx = (wordIdx + 1) % specialties.length; delay = 380; }
+    setTimeout(typeTick, delay);
+  })();
+}
+
+/* interactive topology */
+var topoDetails = {
+  wireless: ['Wireless', 'Enterprise WLAN with Juniper Mist and Ruckus — MAS Holdings (60+ sites) and Jackson County Hospital District, USA. Site design, deployment, heat-mapping and optimisation.'],
+  security: ['Security', 'Network segregation and firewall policy — Shangri-La PCI segregation, Palo Alto Networks, Check Point and Sophos. Guest, operational and corporate traffic kept apart.'],
+  campus: ['Campus', 'Campus and mixed-use networks — One Galle Face and large enterprise sites. Wired and wireless infrastructure for multi-tenant environments.'],
+  wan: ['WAN', 'Wide-area and ports networks — Sri Lanka Ports Authority and enterprise WAN, where uptime and security are operationally critical.'],
+  cloud: ['Cloud', 'Cloud-managed wireless and monitoring — Juniper Mist AI, Ruckus Cloud, SolarWinds NPM and Cisco Prime for visibility and health.'],
+  core: ['Core Network', 'The core is where it all connects: design, deployment, security and support. Click any node to see what Nadun does in that area.']
+};
+var topoDetail = document.getElementById('topoDetail');
+function showNode(key) {
+  var d = topoDetails[key];
+  if (!d) return;
+  topoDetail.innerHTML = '<h3></h3><p></p>';
+  topoDetail.querySelector('h3').textContent = d[0];
+  topoDetail.querySelector('p').textContent = d[1];
+  document.querySelectorAll('.node-btn').forEach(function (n) { n.classList.toggle('active', n.getAttribute('data-node') === key); });
+}
+document.querySelectorAll('.node-btn').forEach(function (node) {
+  node.addEventListener('click', function () { showNode(node.getAttribute('data-node')); });
+  node.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showNode(node.getAttribute('data-node')); } });
+});
+
+/* stats: values are already in the HTML; JS only animates them, and click shows a note */
+var statNote = document.getElementById('statNote');
+document.querySelectorAll('.stat').forEach(function (btn) {
+  btn.addEventListener('click', function () { statNote.textContent = btn.getAttribute('data-stat'); });
+});
+if (!reducedMotion && 'IntersectionObserver' in window) {
+  var counterIO = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target; counterIO.unobserve(el);
+      var target = parseInt(el.getAttribute('data-count'), 10);
+      var suffix = el.getAttribute('data-suffix') || '';
+      var start = null, duration = 1300;
+      function step(ts) {
+        if (!start) start = ts;
+        var t = Math.min((ts - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (t < 1) requestAnimationFrame(step); else el.textContent = target + suffix;
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('[data-count]').forEach(function (el) { counterIO.observe(el); });
+}
+
+/* project filters */
+var filters = document.querySelectorAll('[data-filter]');
+var projects = document.querySelectorAll('#projectGrid .project');
+var filterCount = document.getElementById('filterCount');
+function applyProjectFilter(f) {
+  var shown = 0;
+  projects.forEach(function (card) {
+    var show = f === 'all' || card.getAttribute('data-cat').split(' ').indexOf(f) !== -1;
+    card.hidden = !show;
+    if (show) shown++;
+  });
+  filterCount.textContent = 'Showing ' + shown + ' of ' + projects.length + ' projects.';
+}
+filters.forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    filters.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    btn.setAttribute('aria-pressed', 'true');
+    applyProjectFilter(btn.getAttribute('data-filter'));
+  });
+});
+
+/* technology tags jump to matching projects */
+var tagNote = document.getElementById('tagNote');
+document.querySelectorAll('.tag').forEach(function (tag) {
+  tag.addEventListener('click', function () {
+    var t = tag.getAttribute('data-tag');
+    document.querySelectorAll('.tag').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+    tag.setAttribute('aria-pressed', 'true');
+    tagNote.textContent = t + ' — see the matching projects below.';
+    document.getElementById('projects').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+  });
+});
+
+/* certification filters + details */
+var certDetail = document.getElementById('certDetail');
+document.querySelectorAll('.cert-row').forEach(function (row) {
+  row.addEventListener('click', function () { certDetail.textContent = row.getAttribute('data-detail'); });
+});
+document.querySelectorAll('[data-cert-filter]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('[data-cert-filter]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    btn.setAttribute('aria-pressed', 'true');
+    var f = btn.getAttribute('data-cert-filter');
+    document.querySelectorAll('.cert-row').forEach(function (row) {
+      var cats = row.getAttribute('data-cert').split(' ');
+      row.hidden = !(f === 'all' || cats.indexOf(f) !== -1);
+    });
+  });
+});
+
+/* experience timeline: expandable + filterable */
+document.querySelectorAll('.role-head').forEach(function (head) {
+  head.addEventListener('click', function () {
+    var role = head.closest('.role');
+    var body = role.querySelector('.role-body');
+    var open = role.classList.toggle('open');
+    body.hidden = !open;
+    head.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+});
+document.querySelectorAll('[data-exp-filter]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('[data-exp-filter]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    btn.setAttribute('aria-pressed', 'true');
+    var f = btn.getAttribute('data-exp-filter');
+    document.querySelectorAll('.role').forEach(function (role) {
+      var cats = role.getAttribute('data-exp').split(' ');
+      role.hidden = !(f === 'all' || cats.indexOf(f) !== -1);
+    });
+  });
+});
+
+/* copy LinkedIn link */
+var copyBtn = document.getElementById('copyBtn');
+var copyNote = document.getElementById('copyNote');
+if (copyBtn) copyBtn.addEventListener('click', function () {
+  var url = 'https://www.linkedin.com/in/nadun-gayashan-4b6251136';
+  function done() { copyNote.textContent = 'LinkedIn link copied.'; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done, function () { copyNote.textContent = 'Copy this link: ' + url; });
+  } else { copyNote.textContent = 'Copy this link: ' + url; }
+});
+</script>
+</body>
+</html>
